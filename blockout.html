@@ -2551,7 +2551,7 @@ function animChar(p,dt,t){
 /* ══════════════════════════════ STAGE BUILDS ══════════════════════════════ */
 function clearStage(){
  while(stageGroup.children.length)stageGroup.remove(stageGroup.children[0]);
- blockCells=[];pushes=[];S.gateIdx=0;gates=[];wallA=[];wallB=[];numHeads=[];picPattern=[];picScreen=null;picScr=null;fxItems=[];mcStopPush();
+ blockCells=[];pushes=[];S.gateIdx=0;gates=[];wallA=[];wallB=[];numHeads=[];picPattern=[];picScreen=null;picScr=null;picOpened=[];fxItems=[];mcStopPush();
  chairs=[];loungeTV=false;doorObj=null;HUB=null;LIFT=null;solids=[];LOB=null;lobDoor=null;S.players.forEach(p=>{p.sitting=null;p.down=false;p.riding=false});
 }
 function buildWall(cols,rows,x0,y0,z,dir=1,group=stageGroup){
@@ -3479,7 +3479,10 @@ function fallPlayer(p){
 
 /* ---- STAGE 2 : จอดำปิดภาพ — เปิดช่องไหน กำแพงดันบล็อกช่องนั้น ---- */
 let picPattern=[],picScr=null; // picScr={c,ctx,tex,img,cols,rows,cw,ch}
-function loadPicturePattern(imgSrc){
+let picOpened=[];                       // ช่องที่เปิดไปแล้ว (ใช้ซิงก์ข้ามเครื่อง)
+function loadPicturePattern(imgSrc,noNet){
+ if(!noNet&&NET.role==='host'&&NET.conns.length)netBroadcast({t:'pic',src:imgSrc});
+ picOpened=[];
  const img=new Image();img.onload=()=>{
   const cols=blockCells.length,rows=8,cw=40,ch=40;
   const c=document.createElement('canvas');c.width=cols*cw;c.height=rows*ch;
@@ -3492,6 +3495,7 @@ function loadPicturePattern(imgSrc){
   const tex=new THREE.CanvasTexture(c);
   if(picScreen){picScreen.material.map=tex;picScreen.material.color.set(0xffffff);picScreen.material.needsUpdate=true}
   picScr={c,ctx,tex,img,cols,rows,cw,ch};
+  if(netIsClient()&&NET.lastPc)setTimeout(()=>applyPicSync(NET.lastPc),0);
   // 🖼 จอ PREVIEW ข้างซ้าย — ใช้ canvas เดียวกับจอใหญ่ (อัปเดตพร้อมกันอัตโนมัติ)
   const pb=$('ppBody');pb.innerHTML='';pb.appendChild(c);
   $('picPreview').classList.remove('show');void $('picPreview').offsetWidth;
@@ -3503,6 +3507,7 @@ function loadPicturePattern(imgSrc){
  };img.src=imgSrc}
 function openScreenCell(cx,ry){ // เปิดช่องบนจอ — โชว์ชิ้นภาพจุดนั้น
  if(!picScr)return;
+ if(!picOpened.some(v=>v[0]===cx&&v[1]===ry))picOpened.push([cx,ry]);
  const {ctx,img,cols,rows,cw,ch,tex}=picScr;
  const px=cx*cw,py=(rows-1-ry)*ch;
  ctx.drawImage(img,cx*(img.width/cols),(rows-1-ry)*(img.height/rows),img.width/cols,img.height/rows,px,py,cw,ch);
@@ -3510,6 +3515,7 @@ function openScreenCell(cx,ry){ // เปิดช่องบนจอ — โ�
  tex.needsUpdate=true}
 function revealWholeScreen(){
  if(!picScr)return;
+ picOpened=[['*','*']];
  const {ctx,img,c,tex}=picScr;
  ctx.drawImage(img,0,0,c.width,c.height);tex.needsUpdate=true}
 function pushPatternNext(){
@@ -3723,8 +3729,12 @@ function buildCorridor(){
  toast(`ตัวแทนทีม${lead==='A'?'แดง 🔥':'น้ำเงิน 💧'} ลุยแจ็กพอต — ตอบถูก กำแพงจะเปิดให้ผ่าน!`,'#e8a51e',2600)}
 function mcOpenGate(){
  if(S.stage!==4)return toast('ต้องอยู่ด่าน 4','#d81e56');
- const g=gates[S.gateIdx];if(!g)return toast('กำแพงเปิดหมดแล้ว — วิ่งเข้าเส้นชัย!','#1ea85c');
- S.gateIdx++;g.open=true;
+ if(!gates[S.gateIdx])return toast('กำแพงเปิดหมดแล้ว — วิ่งเข้าเส้นชัย!','#1ea85c');
+ openGateAt(S.gateIdx)}
+function openGateAt(idx){          // เปิดกำแพงชั้นนี้ (ใช้ทั้งฝั่ง MC และเครื่องผู้เล่น)
+ const g=gates[idx];if(!g||g.open)return;
+ if((S.gateIdx|0)<=idx)S.gateIdx=idx+1;
+ g.open=true;
  // ✨ เปิดเป็น "แถวแนวตั้ง" — ไล่จากคอลัมน์กลางแตกออกสองข้าง แต่ละคอลัมน์ไล่จากล่างขึ้นบน
  const zc=g.cols.length,mid=(zc-1)/2;
  const order=g.cols.map((col,zi)=>({col,zi,d:Math.abs(zi-mid)})).sort((a,b)=>a.d-b.d||a.zi-b.zi);
@@ -4475,6 +4485,7 @@ function netUiState(){
   qb:on('questionBox','show'), qf:html('qFrame'),
   pb:on('progBar','show'),
   pg:JSON.stringify({d:[...(S.s1done[S.team]||[])],q:S.qIdx[1],o:S.qOpen?1:0,t:S.team,s:S.stage}),
+  pc:(S.stage===2&&picScr)?JSON.stringify(picOpened):'',
   tm:on('timer3d','show'),     tn:txt('timerNum'),
   pen:on('penaltyOv','show'),  pl:txt('penaltyLbl'), pnn:txt('penaltyNum'),
   sbs:on('scorebar','show'),   sbh:html('scorebar'),
@@ -4488,6 +4499,12 @@ function netUiDiff(){                       // ส่งเฉพาะส่ว
  for(const k in cur)if(prev[k]!==cur[k]){out[k]=cur[k];any=true}
  NET._ui=cur;
  return any?out:null}
+function applyPicSync(pc){          // เปิดช่องภาพให้ตรงกับ MC
+ if(!pc||!picScr)return;
+ try{const list=JSON.parse(pc);
+  if(list.length===1&&list[0][0]==='*')return revealWholeScreen();
+  const seen=new Set(picOpened.map(v=>v[0]+','+v[1]));
+  list.forEach(v=>{if(!seen.has(v[0]+','+v[1]))openScreenCell(v[0],v[1])})}catch(e){}}
 function netApplyUi(u){
  if(!u)return;
  const cls=(id,c,v)=>{const e=$(id);if(e)e.classList.toggle(c,!!v)};
@@ -4500,6 +4517,7 @@ function netApplyUi(u){
    if(!S.s1done[g2.t])S.s1done[g2.t]=new Set();
    S.s1done[g2.t]=new Set(g2.d);
    progOn=(g2.s===1);renderProg()}catch(e){}}
+ if('pc' in u){NET.lastPc=u.pc;applyPicSync(u.pc)}
  if('pb'  in u)cls('progBar','show',u.pb);
  if('tn'  in u)setT('timerNum',u.tn);
  if('tm'  in u)cls('timer3d','show',u.tm);
@@ -4547,7 +4565,7 @@ function netSnapshot(){
  const bw=[blockCells.length,(blockCells[0]&&blockCells[0].length)||0];
  const ui=netUiDiff();
  NET.snapN=(NET.snapN||0)+1;
- return {t:'s',sq:NET.sceneSeq,n:NET.snapN,ts:perfNow(),c,b,bw,u:ui||undefined,
+ return {t:'s',sq:NET.sceneSeq,n:NET.snapN,ts:perfNow(),c,b,bw,gi:S.gateIdx|0,u:ui||undefined,
   bx:(HUB&&HUB.bridge)?HUB.bridge.segs.map(q=>r3(q.position.x)):null,
   dp:{lo:lobDoor?r3(lobDoor.pL.position.x):null,ar:doorObj?r3(doorObj.pL.position.x):null,
       hu:(HUB&&HUB.entry)?r3(HUB.entry.L.position.z):null},
@@ -4598,6 +4616,7 @@ function netClientRecv(m){
  if(m.t==='rpl'){const p=S.players.find(x=>x.name===m.who);rplStart(p||null);return}
  if(m.t==='intro'){introStart();return}
  if(m.t==='slow'){slowHit();return}
+ if(m.t==='pic'){try{loadPicturePattern(m.src,true)}catch(e){}return}
  if(m.t==='result'){S.score.A=m.a;S.score.B=m.b;
   (m.ps||[]).forEach(r=>{const p=S.players.find(x=>x.name===r.n);if(p)p.st=r.s});
   showResults();return}
@@ -4705,6 +4724,10 @@ function netApplySnap(dt){
  if(dp.hu!==null&&dp.hu!==undefined&&HUB&&HUB.entry){
   const d0=HUB.entry.z0-dp.hu;HUB.entry.L.position.z=dp.hu;HUB.entry.R.position.z=HUB.entry.z1+d0;
   HUB.entry.open=Math.abs(dp.hu-HUB.entry.z0)>0.3}
+ // 🧱 ด่าน 4: ถ้า MC เปิดกำแพงไปแล้ว ให้เครื่องนี้เปิดตามให้ทัน
+ if(B.gi!==undefined&&gates.length){
+  for(let i=S.gateIdx|0;i<B.gi&&i<gates.length;i++)openGateAt(i);
+  if((S.gateIdx|0)<B.gi)S.gateIdx=B.gi}
  if(B.lf&&LIFT){LIFT.cab.position.y=B.lf[0];LIFT.at=B.lf[2];liftDoors(B.lf[1])}
  if(B.h){$('scA').textContent=B.h.a;$('scB').textContent=B.h.b;$('stageName').textContent=B.h.sn}
 }
