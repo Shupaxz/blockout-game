@@ -155,6 +155,49 @@ input:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.2)}
 .waitnote{margin-top:13px;font-size:13px;color:#9fb0e6}
 .waitnote b{color:#ffd88a}
 @media (max-width:640px){.waitteams{grid-template-columns:1fr;gap:8px}.wvs{padding:4px 0}}
+#qMin{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:23;display:none;
+  border:none;cursor:pointer;width:34px;height:22px;border-radius:8px;font-size:13px;color:#cfdaff;
+  background:rgba(10,16,38,.85);box-shadow:inset 0 0 0 1px rgba(140,175,255,.3);backdrop-filter:blur(6px)}
+#questionBox.show ~ #qMin,body.qshow #qMin{display:block}
+#questionBox.mini{max-height:0!important;opacity:0!important;pointer-events:none}
+@media (max-width:1200px){#qMin{bottom:66px}}
+@media (max-width:820px){#qMin{bottom:124px}}
+/* ---------- ⚙️ ตั้งค่า ---------- */
+.setcard{text-align:left;max-height:92vh;overflow-y:auto}
+.setcard h2,.setcard .sub{text-align:center}
+.setrow{margin-top:14px;padding:12px 14px;border-radius:15px;
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  box-shadow:inset 0 0 0 1px rgba(130,160,255,.14);
+  animation:setIn .5s cubic-bezier(.2,1.3,.4,1) both}
+.setrow:nth-child(4){animation-delay:.05s}.setrow:nth-child(5){animation-delay:.1s}
+.setrow:nth-child(6){animation-delay:.15s}
+@keyframes setIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sethead{font-size:13.5px;font-weight:600;color:#cfdaff;margin-bottom:9px;display:flex;justify-content:space-between}
+.sethead b{color:var(--yellow)}
+.setopts{display:flex;gap:7px;flex-wrap:wrap}
+.setbtn{flex:1 1 78px;border:none;cursor:pointer;font-family:'IBMPlexThai';font-weight:600;font-size:13px;
+  color:#b9c6f0;padding:9px 6px;border-radius:11px;position:relative;overflow:hidden;
+  background:linear-gradient(165deg,rgba(48,62,118,.9),rgba(13,19,44,.95));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 3px 0 rgba(0,0,0,.4);
+  transition:.18s cubic-bezier(.2,1.3,.4,1)}
+.setbtn em{display:block;font-style:normal;font-size:10px;opacity:.65;margin-top:1px}
+.setbtn:hover{transform:translateY(-2px);color:#fff}
+.setbtn.on{color:#3a2a00;transform:translateY(-2px);
+  background:linear-gradient(160deg,#ffe9a8,var(--yellow) 60%,#f0a81e);
+  box-shadow:0 3px 0 #b8860b, 0 0 18px rgba(255,210,63,.5)}
+.setbtn.on::before{content:"";position:absolute;top:-50%;left:-120%;width:55%;height:200%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:rotate(20deg);
+  animation:dShine 3s ease-in-out infinite}
+.setnote{font-size:11px;color:#8b9ad0;margin-top:7px;line-height:1.45}
+.setslider{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;outline:none;
+  background:linear-gradient(90deg,var(--yellow),#ff7a1e) no-repeat,rgba(255,255,255,.1);
+  background-size:var(--vp,80%) 100%,100% 100%}
+.setslider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;cursor:pointer;
+  background:linear-gradient(165deg,#fff3c4,#ffd23f);box-shadow:0 3px 8px rgba(0,0,0,.5), 0 0 12px rgba(255,210,63,.6)}
+.setslider::-moz-range-thumb{width:22px;height:22px;border:none;border-radius:50%;cursor:pointer;
+  background:linear-gradient(165deg,#fff3c4,#ffd23f);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.setfps{margin-top:14px;text-align:center;font-size:12.5px;color:#9fb0e6}
+.setfps b{color:#8dffc4;font-size:16px}
 /* ---------- ✨ แต่งตัวละคร ---------- */
 .dresscard{text-align:left;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
 .dresscard h2,.dresscard .sub{text-align:center;flex:none}
@@ -339,8 +382,32 @@ input:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.2)}
 .stagechip::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;transform:skewX(-18deg);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:stageShine 3s 1.2s ease-in-out infinite}
 @keyframes stageShine{0%,60%{left:-80px}100%{left:120%}}
-#questionBox{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(40px);opacity:0;min-width:420px;max-width:76vw;
-  text-align:center;transition:.45s cubic-bezier(.2,1.3,.4,1);z-index:22}
+#questionBox{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(40px);opacity:0;
+  min-width:min(420px,88vw);max-width:min(76vw,860px);max-height:38vh;overflow:auto;
+  text-align:center;transition:.45s cubic-bezier(.2,1.3,.4,1);z-index:22;
+  --qs:1;scrollbar-width:thin}
+/* 📱 จอเตี้ย/แท็บเล็ต: ย่อกล่องโจทย์ให้เห็นกำแพงชัด */
+@media (max-height:900px){#questionBox{bottom:96px;max-height:34vh}}
+@media (max-width:1200px){
+  #questionBox{max-width:92vw;min-width:min(360px,90vw);bottom:92px}
+  #qFrame{padding:16px 20px 14px!important;border-radius:14px!important}
+  #qText{font-size:19px!important}
+  #qKicker{font-size:10px!important;padding:2px 12px!important}
+  .tile{min-width:34px!important;height:42px!important;font-size:21px!important;border-radius:8px!important}
+  .tile.mark b{font-size:21px!important}
+  #ansTiles{gap:5px!important}
+  #qImg{max-height:26vh!important}}
+@media (max-width:820px){
+  #questionBox{bottom:150px;max-height:30vh;max-width:96vw}
+  #qFrame{padding:12px 14px 11px!important}
+  #qText{font-size:16px!important}
+  .tile{min-width:27px!important;height:34px!important;font-size:17px!important}
+  .tile.mark b{font-size:17px!important}
+  #qImg{max-height:20vh!important}}
+@media (max-height:560px){
+  #questionBox{bottom:70px;max-height:30vh}
+  #qText{font-size:15px!important}
+  .tile{height:30px!important;min-width:24px!important;font-size:15px!important}}
 #questionBox.show{opacity:1;transform:translateX(-50%)}
 #qFrame{position:relative;border-radius:18px;padding:30px 42px 28px;overflow:visible;
   background:
@@ -417,23 +484,23 @@ input:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.2)}
   box-shadow:0 4px 12px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.7)}
 .pline,.pcomet{display:none}
 /* ── กล่อง 3D แต่ละข้อ ── */
-.pnode{position:relative;width:46px;height:30px;transform-style:preserve-3d;
-  transform:rotateX(16deg) rotateY(-19deg);
-  animation:nodeIn .5s var(--nd,0s) cubic-bezier(.2,1.5,.4,1) both;transition:.4s cubic-bezier(.2,1.4,.4,1)}
-@keyframes nodeIn{from{opacity:0;transform:rotateX(16deg) rotateY(-19deg) translateX(46px) scale(.4)}}
+.pnode{position:relative;width:48px;height:31px;transform-style:preserve-3d;
+  transform:rotateX(15deg) rotateY(-20deg);
+  animation:nodeIn .45s var(--nd,0s) cubic-bezier(.2,1.5,.4,1) both;transition:.4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes nodeIn{from{opacity:0;transform:rotateX(15deg) rotateY(-20deg) translateX(40px) scale(.4)}}
 .pnode span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   border-radius:7px;font-weight:600;font-size:14px;color:#7f8cb8;
   background:linear-gradient(150deg,#3a4675,#1a2043);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.14), inset 0 -6px 10px rgba(0,0,0,.45);
-  transition:.4s}
-.pnode::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;border-radius:7px 7px 2px 2px;
-  transform:translateZ(9px) translateY(-4px) rotateX(72deg);transform-origin:top;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.14), inset 0 -6px 10px rgba(0,0,0,.45);transition:.4s}
+.pnode::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:7px 7px 2px 2px;
+  transform:translateZ(10px) translateY(-5px) rotateX(72deg);transform-origin:top;
   background:linear-gradient(180deg,#55639c,#2b3358);transition:.4s}
-.pnode::after{content:"";position:absolute;top:0;bottom:0;right:0;width:9px;border-radius:2px 7px 7px 2px;
-  transform:translateZ(9px) translateX(4px) rotateY(72deg);transform-origin:right;
+.pnode::after{content:"";position:absolute;top:0;bottom:0;right:0;width:10px;border-radius:2px 7px 7px 2px;
+  transform:translateZ(10px) translateX(5px) rotateY(72deg);transform-origin:right;
   background:linear-gradient(90deg,#232a52,#141a38);transition:.4s}
+.pnode .shine,.pnode .spark{opacity:0;pointer-events:none}
 /* ── ข้อที่กำลังเล่น ── */
-.pnode.cur{transform:rotateX(16deg) rotateY(-19deg) translateX(-7px) scale(1.06)}
+.pnode.cur{transform:rotateX(15deg) rotateY(-20deg) translateX(-8px) scale(1.06)}
 .pnode.cur span{color:#fff;background:linear-gradient(150deg,#ff9a4e,#d8430f);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.4), inset 0 -6px 10px rgba(110,25,0,.5), 0 0 20px rgba(255,110,40,.6);
   animation:curBeat 1.1s ease-in-out infinite}
@@ -441,23 +508,33 @@ input:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.2)}
 .pnode.cur::before{background:linear-gradient(180deg,#ffc48a,#e8541e)}
 .pnode.cur::after{background:linear-gradient(90deg,#a83a10,#6d2408)}
 /* ── ตอบถูกแล้ว = กล่องทอง ── */
-.pnode.done{animation:goldFlip .75s cubic-bezier(.25,1.5,.4,1) both}
-@keyframes goldFlip{
-  0%{transform:rotateX(16deg) rotateY(-19deg) scale(1)}
-  35%{transform:rotateX(16deg) rotateY(160deg) scale(1.3) translateX(-14px)}
-  70%{transform:rotateX(16deg) rotateY(-30deg) scale(1.12) translateX(-4px)}
-  100%{transform:rotateX(16deg) rotateY(-19deg) scale(1)}}
 .pnode.done span{color:#4a3200;font-size:15px;
   background:linear-gradient(150deg,#fff6cf 8%,#ffd23f 42%,#f0a81e 72%,#c97d08);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.85), inset 0 -6px 10px rgba(150,95,0,.45),
-    0 0 22px rgba(255,200,60,.65), 0 6px 14px rgba(0,0,0,.4)}
+    0 0 22px rgba(255,200,60,.55), 0 6px 14px rgba(0,0,0,.4)}
 .pnode.done::before{background:linear-gradient(180deg,#fffbe8,#ffd960)}
 .pnode.done::after{background:linear-gradient(90deg,#d9950f,#9c6404)}
-.pnode.done .shine{position:absolute;inset:0;border-radius:7px;overflow:hidden;pointer-events:none}
+.pnode.done .shine{position:absolute;inset:0;border-radius:7px;overflow:hidden;opacity:1}
 .pnode.done .shine::before{content:"";position:absolute;top:-60%;left:-120%;width:60%;height:220%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:rotate(22deg);
-  animation:goldShine 2.6s var(--nd,0s) ease-in-out infinite}
-@keyframes goldShine{0%,70%{left:-120%}88%{left:150%}100%{left:150%}}
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:rotate(22deg);
+  animation:goldShine 3.2s var(--nd,0s) ease-in-out infinite}
+@keyframes goldShine{0%,72%{left:-120%}90%,100%{left:160%}}
+/* ── จังหวะที่เพิ่งตอบถูก: กล่องหล่นลงมาแล้วกระแทกเข้าที่ + ประกาย ── */
+.pnode.justin{animation:blockDrop .95s cubic-bezier(.2,1.5,.35,1) both;z-index:5}
+@keyframes blockDrop{
+  0%{opacity:0;transform:rotateX(15deg) rotateY(-20deg) translate3d(60px,-70px,90px) scale(1.7) rotate(18deg)}
+  42%{opacity:1;transform:rotateX(15deg) rotateY(-20deg) translate3d(-10px,6px,26px) scale(1.22)}
+  60%{transform:rotateX(15deg) rotateY(-20deg) translate3d(3px,-4px,10px) scale(.95)}
+  78%{transform:rotateX(15deg) rotateY(-20deg) translate3d(-2px,2px,4px) scale(1.06)}
+  100%{transform:rotateX(15deg) rotateY(-20deg) translate3d(0,0,0) scale(1)}}
+.pnode.justin span{animation:goldFlash .95s ease-out both}
+@keyframes goldFlash{0%{filter:brightness(3.2)}30%{filter:brightness(2)}100%{filter:brightness(1)}}
+.pnode.justin .spark{position:absolute;inset:-26px;border-radius:50%;opacity:1;
+  background:radial-gradient(circle,rgba(255,232,150,.95),rgba(255,180,60,.35) 40%,transparent 68%);
+  animation:sparkPop .8s .18s ease-out both}
+@keyframes sparkPop{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(.85)}100%{opacity:0;transform:scale(1.9)}}
+.pnode.justin::before{animation:lidFlash .95s ease-out both}
+@keyframes lidFlash{0%,25%{filter:brightness(2.6)}100%{filter:brightness(1)}}
 /* ── ถ้วยรางวัล + ตัวนับ ── */
 .ptrophy{font-size:22px;margin-top:4px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6));transition:.4s;order:99}
 .ptrophy.won{animation:trWin 1s cubic-bezier(.2,1.5,.4,1) infinite;
@@ -1020,11 +1097,62 @@ input:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.2)}
     <button class="btn btn-big" onclick="openCreate()">CREATE</button>
     <button class="btn btn-big btn-blue" onclick="openJoin()">JOIN</button>
     <button class="btn btn-big b3" onclick="openDress()">✨ ห้องแต่งตัว</button>
+    <button class="btn btn-big b2" onclick="openSettings()">⚙️ SETTING</button>
   </div>
   <div class="note" style="z-index:2;margin-top:20px">CREATE = สร้างห้อง / สร้างโจทย์ทุกด่าน (สำหรับ MC) &nbsp;•&nbsp; JOIN = ผู้เล่นกรอก PIN เข้าห้อง<br>✨ ห้องแต่งตัว = เลือกลุคของตัวเองก่อน แล้วค่อยกด JOIN &nbsp;•&nbsp; คนละเครื่องก็ใช้ PIN เดียวกันได้ 🌐</div>
 </div>
 
 <!-- ================= CREATE ================= -->
+<div id="scrSet" class="screen hidden">
+  <div class="bg-blocks" id="bgB11"></div><div class="sweep"></div>
+  <div class="card setcard" style="width:min(560px,94vw)">
+    <h2>⚙️ ตั้งค่า</h2>
+    <div class="sub">ปรับให้เข้ากับเครื่องของคุณ • ค่าจะถูกจำไว้ให้อัตโนมัติ</div>
+
+    <div class="setrow">
+      <div class="sethead">🔊 ระดับเสียง <b id="cfgVolTxt">80%</b></div>
+      <input id="cfgVol" class="setslider" type="range" min="0" max="100" value="80"
+        oninput="cfgSet('vol',this.value)">
+    </div>
+
+    <div class="setrow">
+      <div class="sethead">🎨 คุณภาพกราฟิก</div>
+      <div class="setopts">
+        <button class="setbtn" data-cfg="q:low"  onclick="cfgSet('q','low')">🪶 ต่ำ<em>ลื่นสุด</em></button>
+        <button class="setbtn" data-cfg="q:mid"  onclick="cfgSet('q','mid')">⚖️ กลาง<em>สมดุล</em></button>
+        <button class="setbtn" data-cfg="q:high" onclick="cfgSet('q','high')">💎 สูง<em>สวยสุด</em></button>
+        <button class="setbtn" data-cfg="q:auto" onclick="cfgSet('q','auto')">🤖 <span id="cfgQAutoTxt">อัตโนมัติ</span></button>
+      </div>
+      <div class="setnote">มือถือ/แท็บเล็ตแนะนำ “ต่ำ” — ปิดเงา ลดความละเอียด และตัดไฟส่องออก</div>
+    </div>
+
+    <div class="setrow" id="rowVsync">
+      <div class="sethead">🖥 V-Sync</div>
+      <div class="setopts">
+        <button class="setbtn" data-cfg="vsync:true"  onclick="cfgSet('vsync',true)">เปิด</button>
+        <button class="setbtn" data-cfg="vsync:false" onclick="cfgSet('vsync',false)">ปิด</button>
+      </div>
+      <div class="setnote">เปิด = ภาพไม่ฉีก ล็อกตามรีเฟรชจอ • ปิด = ใช้ลิมิตเฟรมด้านล่างแทน</div>
+    </div>
+
+    <div class="setrow">
+      <div class="sethead">🎞 จำกัดเฟรม (FPS)</div>
+      <div class="setopts">
+        <button class="setbtn" data-cfg="fps:30" onclick="cfgSet('fps',30)">30</button>
+        <button class="setbtn" data-cfg="fps:45" onclick="cfgSet('fps',45)">45</button>
+        <button class="setbtn" data-cfg="fps:60" onclick="cfgSet('fps',60)">60</button>
+        <button class="setbtn" data-cfg="fps:0"  onclick="cfgSet('fps',0)">ไม่จำกัด</button>
+      </div>
+      <div class="setnote" id="cfgFpsNote">—</div>
+    </div>
+
+    <div class="setfps">FPS ตอนนี้ <b id="cfgFpsNow">—</b></div>
+    <div style="display:flex;gap:8px;margin-top:12px;justify-content:center">
+      <button class="btn btn-sm b2" onclick="go('scrMenu')">← กลับเมนู</button>
+    </div>
+  </div>
+</div>
+
 <div id="scrDress" class="screen hidden">
   <div class="bg-blocks" id="bgB10"></div><div class="sweep"></div>
   <div class="card dresscard" style="width:min(760px,95vw)">
@@ -1199,6 +1327,7 @@ input:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.2)}
     <div class="stagewrap"><div class="swall" id="stageWall"></div><div class="stagechip" id="stageName">ห้องโถงหลัก</div></div>
     <div class="scorechip" id="chipB">💧 ทีมน้ำเงิน <span class="sc" id="scB">0</span></div>
   </div>
+  <button id="qMin" onclick="qToggleMin()" title="ย่อ/ขยายกล่องโจทย์">▾</button>
   <div id="questionBox"><div id="qFrame">
     <div class="qwall"></div>
     <span id="qKicker">คำถาม</span>
@@ -1363,6 +1492,7 @@ let AC=null;
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
  if(AC&&AC.state==='suspended')AC.resume();return AC}
 function tone(f,t0,dur,type='sine',gain=0.22,slideTo){
+ gain*=CFG.vol; if(gain<=0.001)return;
  const a=ac();if(!a)return;
  const o=a.createOscillator(),g=a.createGain();
  o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t0);
@@ -1372,6 +1502,7 @@ function tone(f,t0,dur,type='sine',gain=0.22,slideTo){
  g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+dur);
  o.connect(g);g.connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+dur+0.03)}
 function noise(t0,dur,gain=0.16,band=1400,q=1){
+ gain*=CFG.vol; if(gain<=0.001)return;
  const a=ac();if(!a)return;
  const n=Math.floor(a.sampleRate*dur), b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0);
  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
@@ -1397,6 +1528,7 @@ function mcSound(k){const f=SB[k];if(!f)return;try{f()}catch(e){}
  const b=$('sbBtn-'+k);if(b){b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')}
  if(NET.role==='host')netBroadcast({t:'sb',k})}
 function playSfx(n,vol=0.35,cool=0){const now=performance.now();
+ vol*=CFG.vol; if(vol<=0.001)return;
  if(cool&&_sfxT[n]&&now-_sfxT[n]<cool)return;_sfxT[n]=now;
  try{const a=SFX[n].cloneNode();a.volume=vol;a.play().catch(()=>{})}catch(e){}}
 
@@ -1411,6 +1543,56 @@ const S = {
   pushTimer:null, gateIdx:0, numsUsed:{A:new Set(),B:new Set()}, numMap:[],
   drawDone:false, firstTeam:null, pendingStage:null, pendingReturn:null,
 };
+/* ══════ ⚙️ ตั้งค่าเกม (เสียง / กราฟิก / FPS / V-Sync) ══════ */
+function isMobileLike(){try{
+ return (('ontouchstart' in window)||(navigator.maxTouchPoints|0)>1)&&Math.min(innerWidth,innerHeight)<1400
+}catch(e){return false}}
+const CFG={vol:0.8,q:'auto',fps:0,vsync:true};
+const QP={
+ low :{px:1.0, shadow:false,shadowMap:512, spots:0,pts:0.0,seg:0.55,fxSkip:2,fog:[14,42],aa:false},
+ mid :{px:1.35,shadow:true, shadowMap:1024,spots:1,pts:0.7,seg:0.8, fxSkip:1,fog:[20,52],aa:true},
+ high:{px:2.0, shadow:true, shadowMap:2048,spots:3,pts:1.0,seg:1,   fxSkip:0,fog:[26,60],aa:true}};
+function qName(){return CFG.q==='auto'?(isMobileLike()?'low':'high'):CFG.q}
+function QQ(){return QP[qName()]||QP.high}
+function cfgLoad(){try{const j=JSON.parse(localStorage.getItem('blockout_cfg')||'{}');Object.assign(CFG,j)}catch(e){}}
+function cfgSave(){try{localStorage.setItem('blockout_cfg',JSON.stringify(CFG))}catch(e){}}
+function applyCfg(){
+ const Q=QQ();
+ if(renderer){
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,Q.px));
+  renderer.shadowMap.enabled=Q.shadow;
+  renderer.setSize(innerWidth,innerHeight);
+  const k=MOOD.lights&&MOOD.lights.key;
+  if(k&&k.shadow&&k.shadow.mapSize.x!==Q.shadowMap){
+   k.shadow.mapSize.set(Q.shadowMap,Q.shadowMap);
+   if(k.shadow.map){k.shadow.map.dispose();k.shadow.map=null}}}
+ if(scene){
+  if(scene.fog){scene.fog.near=Q.fog[0];scene.fog.far=Q.fog[1]}
+  scene.traverse(o=>{
+   if(o.isSpotLight&&o.userData.slot!==undefined)o.visible=(o.userData.slot<Q.spots);
+   else if(o.isPointLight&&o.userData.baseInt!==undefined){
+    o.visible=Q.pts>0.01;o.intensity=o.userData.baseInt*Q.pts}
+   else if(o.isMesh&&!Q.shadow)o.castShadow=false})}
+ cfgSave();cfgUI()}
+function cfgUI(){
+ document.querySelectorAll('[data-cfg]').forEach(b=>{
+  const p2=b.getAttribute('data-cfg').split(':');
+  b.classList.toggle('on',String(CFG[p2[0]])===p2[1])});
+ const t=$('cfgVolTxt');if(t)t.textContent=Math.round(CFG.vol*100)+'%';
+ const sl=$('cfgVol');if(sl&&String(sl.value)!==String(Math.round(CFG.vol*100)))sl.value=Math.round(CFG.vol*100);
+ const qn=$('cfgQAutoTxt');if(qn)qn.textContent=CFG.q==='auto'?('อัตโนมัติ • '+(qName()==='low'?'ต่ำ':'สูง')):'อัตโนมัติ';
+ const vs=$('rowVsync');if(vs)vs.style.display=isMobileLike()?'none':'';
+ const fpsNote=$('cfgFpsNote');
+ if(fpsNote)fpsNote.textContent=CFG.vsync?'V-Sync เปิดอยู่ — เฟรมจะล็อกตามจอ':'จำกัดเฟรมตามที่เลือก';}
+function cfgSet(k,v){
+ if(k==='vol'){CFG.vol=Math.max(0,Math.min(1,+v/100));
+  const sl=$('cfgVol');if(sl)sl.style.setProperty('--vp',Math.round(CFG.vol*100)+'%')}
+ else if(k==='fps')CFG.fps=+v;
+ else if(k==='vsync')CFG.vsync=(v===true||v==='true');
+ else CFG[k]=v;
+ applyCfg();
+ if(k==='vol')playSfx('push',0.5);
+ if(k==='q')toast('คุณภาพกราฟิก: '+({low:'ต่ำ (ลื่นสุด)',mid:'กลาง',high:'สูง',auto:'อัตโนมัติ'}[v]||v),'#39c2ff',1800)}
 let fxItems=[];
 /* ══════ 🐢 สโลว์โมชันสด (ตอนโดนบล็อกดันตก) ══════ */
 const SLOW={on:false,enabled:true,f:1,t:0,dur:2.2};
@@ -1860,6 +2042,8 @@ function pinBad(){const b=$('pinBox');b.classList.remove('bad');void b.offsetWid
 function pinOk(){const b=$('pinBox');b.classList.remove('ok');void b.offsetWidth;b.classList.add('ok')}
 function joinBusy(on,txt){const e=$('joinBusy');e.classList.toggle('on',!!on);
  if(txt)$('joinBusyTxt').textContent=txt;$('btnJoin').disabled=!!on}
+function openSettings(){go('scrSet');cfgUI();
+ const sl=$('cfgVol');if(sl)sl.style.setProperty('--vp',Math.round(CFG.vol*100)+'%')}
 function openDress(){
  go('scrDress');
  if(!joinLook)joinLook=defLook(joinTeam||'A');
@@ -1917,21 +2101,27 @@ let bounds={minX:-10,maxX:10,minZ:-11,maxZ:11,ground:()=>0,pit:false};
 const CELL=0.75;
 
 function initThree(){
- renderer=new THREE.WebGLRenderer({canvas:$('c3d'),antialias:true});
- renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ cfgLoad();
+ const Q0=QQ();
+ renderer=new THREE.WebGLRenderer({canvas:$('c3d'),antialias:Q0.aa,powerPreference:'high-performance'});
+ renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,Q0.px));
+ renderer.shadowMap.enabled=Q0.shadow;renderer.shadowMap.type=THREE.PCFShadowMap;
  scene=new THREE.Scene();scene.background=new THREE.Color(0x070c22);scene.fog=new THREE.Fog(0x070c22,26,60);
  camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,200);
  clock=new THREE.Clock();
  const _amb=new THREE.AmbientLight(0x8899ff,0.35);scene.add(_amb);
  const key=new THREE.DirectionalLight(0xfff2dd,0.9);key.position.set(6,14,8);key.castShadow=true;
  MOOD.lights={amb:_amb,key};MOOD.cur=MOOD.tgt='calm';MOOD.k=1;
- key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-20;key.shadow.camera.right=20;key.shadow.camera.top=20;key.shadow.camera.bottom=-20;
+ key.shadow.mapSize.set(Q0.shadowMap,Q0.shadowMap);key.shadow.camera.left=-20;key.shadow.camera.right=20;key.shadow.camera.top=20;key.shadow.camera.bottom=-20;
  scene.add(key);
  const spots=[[0xff6a2b,-7,7,6],[0x39c2ff,7,7,6],[0xffd23f,0,8,-8]];
- spots.forEach(([c,x,y,z])=>{const s=new THREE.SpotLight(c,0.8,40,0.6,0.5);s.position.set(x,y,z);scene.add(s);scene.add(s.target)});
+ spots.forEach(([c,x,y,z],i)=>{const s=new THREE.SpotLight(c,0.8,40,0.6,0.5);s.position.set(x,y,z);
+  s.userData.slot=i;s.visible=i<Q0.spots;scene.add(s);scene.add(s.target)});
+ scene.fog.near=Q0.fog[0];scene.fog.far=Q0.fog[1];
  stageGroup=new THREE.Group();scene.add(stageGroup);
- addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,QQ().px))});
+ cfgUI();
  animate();
 }
 /* ---- textures ---- */
@@ -2051,6 +2241,11 @@ const MAT={
  pit:new THREE.MeshStandardMaterial({color:0x05070f,roughness:1}),
  foam:new THREE.MeshStandardMaterial({color:0x1d6fe8,roughness:.9}),
 };
+const _PL=THREE.PointLight;
+THREE.PointLight=function(c,i,d,dec){const l=new _PL(c,i,d,dec);
+ l.userData.baseInt=i===undefined?1:i;
+ const Q=QQ();l.visible=Q.pts>0.01;l.intensity=l.userData.baseInt*Q.pts;return l};
+THREE.PointLight.prototype=_PL.prototype;
 function box(w,h,d,mat,x=0,y=0,z=0,shadow=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
  m.position.set(x,y,z);m.castShadow=shadow;m.receiveShadow=true;return m}
 
@@ -3814,8 +4009,9 @@ function mcOpenQ(){
  if(S.stage===2&&S.curQ.img)loadPicturePattern(S.curQ.img);
  renderTiles();
  $('qFrame').classList.remove('correct');
- $('questionBox').classList.remove('show');void $('questionBox').offsetWidth; // รีสตาร์ท animation เข้า
+ $('questionBox').classList.remove('show','mini');void $('questionBox').offsetWidth; // รีสตาร์ท animation เข้า
  $('questionBox').classList.add('show');
+ document.body.classList.add('qshow');const _qm=$('qMin');if(_qm)_qm.textContent='▾';
  fxBurst();
  $('mcQinfo').innerHTML=`<b>ข้อ ${i+1}:</b> ${esc(S.stage===2?'(ภาพ)':S.curQ.q)}<br><b>เฉลย:</b> ${esc(S.curQ.a)}`;
  renderProg();
@@ -3896,7 +4092,12 @@ function mcWrong(){
 function mcSkip(){
  if(S.stage===1){S.qIdx[1]=(S.qIdx[1]+1)%curList().length;mcOpenQ();toast('ข้าม! ไปข้อถัดไป ⏭','#525d80')}
  else{S.qIdx[S.stage]++;mcOpenQ()}}
-function mcHideQ(){$('questionBox').classList.remove('show');S.qOpen=false;$('picPreview').classList.remove('show')}
+function qToggleMin(){
+ const q=$('questionBox');if(!q)return;
+ q.classList.toggle('mini');
+ const b=$('qMin');if(b)b.textContent=q.classList.contains('mini')?'▴':'▾'}
+function mcHideQ(){$('questionBox').classList.remove('show','mini');S.qOpen=false;
+ document.body.classList.remove('qshow');$('picPreview').classList.remove('show')}
 
 /* ---- STAGE 1 PROGRESS BAR (กล่อง 3D 10 ใบ) ---- */
 let progOn=false;
@@ -3905,20 +4106,42 @@ function toggleProg(){
  progOn=!progOn;renderProg();
  $('progBar').classList.toggle('show',progOn)}
 function renderProg(popLast){
- const el=$('progBar');
- if(S.stage!==1){el.classList.remove('show');return}
- const done=S.s1done[S.team];
- let nodes='';
+ const el=$('progBar');if(!el)return;
+ if(S.stage!==1){el.classList.remove('show');el._n=0;return}
+ const done=S.s1done[S.team]||new Set();
+ // สร้างโครงครั้งเดียว แล้วอัปเดตเฉพาะกล่องที่เปลี่ยน (กล่องเก่าจะไม่เล่นอนิเมชันซ้ำ)
+ if(el._n!==10){
+  let h='<div class="progShell"><div class="pcount"><em>0</em>/10<small>ANSWERED</small></div>';
+  for(let i=0;i<10;i++)h+=`<div class="pnode" data-i="${i}" style="--nd:${(i*0.05).toFixed(2)}s">`+
+    `<span>${i+1}</span><i class="shine"></i><u class="spark"></u></div>`;
+  h+='<div class="ptrophy">🏆</div></div>';
+  el.innerHTML=h;el._n=10;el._done=new Set()}
+ const shell=el.querySelector&&el.querySelector('.progShell');
+ if(!shell||!shell.querySelectorAll)return;
+ const nodes=shell.querySelectorAll('.pnode');
+ if(!nodes||!nodes.length)return;
+ let justDone=-1;
  for(let i=0;i<10;i++){
-  const isDone=done.has(i),isCur=(S.qIdx[1]===i&&S.qOpen&&!isDone);
-  nodes+=`<div class="pnode ${isDone?'done':''} ${isCur?'cur':''}" style="--nd:${i*0.055}s">`+
-   `<span>${isDone?'✓':i+1}</span>${isDone?'<i class="shine"></i>':''}</div>`}
- el.innerHTML=`<div class="progShell">
-   ${nodes}
-   <div class="ptrophy ${done.size>=10?'won':''}">🏆</div>
-   <div class="pcount"><em class="${popLast?'pop':''}">${done.size}</em>/10<small>ANSWERED</small></div></div>`;
+  const nd=nodes[i];if(!nd)continue;
+  const isDone=done.has(i), isCur=(S.qIdx[1]===i&&S.qOpen&&!isDone);
+  if(isDone&&!el._done.has(i)){                       // 🟨 เพิ่งตอบถูกข้อนี้
+   el._done.add(i);justDone=i;
+   nd.classList.remove('done','cur');void nd.offsetWidth;
+   nd.classList.add('done','justin');
+   nd.querySelector('span').textContent='✓';
+   setTimeout(()=>nd.classList.remove('justin'),1100)}
+  else if(!isDone&&el._done.has(i)){                  // ย้อนกลับ (MC รีเซ็ต)
+   el._done.delete(i);nd.classList.remove('done','justin');
+   nd.querySelector('span').textContent=String(i+1)}
+  nd.classList.toggle('cur',isCur)}
+ const cnt=shell.querySelector&&shell.querySelector('.pcount em');
+ if(cnt&&cnt.textContent!==String(done.size)){cnt.textContent=done.size;
+  cnt.classList.remove('pop');void cnt.offsetWidth;cnt.classList.add('pop')}
+ const tr=shell.querySelector('.ptrophy');
+ if(tr)tr.classList.toggle('won',done.size>=10);
  if(progOn)el.classList.add('show');
- if(popLast){try{SB.coin()}catch(e){}}}
+ if(justDone>=0){try{SB.coin()}catch(e){}
+  if(navigator.vibrate)try{navigator.vibrate(28)}catch(e){}}}
 
 /* ---- ด่าน 4 : โทษตอบผิด — นับถอยหลัง 3 วิ ก่อนตอบต่อ ---- */
 let penaltyActive=false,penaltyIv=null;
@@ -4250,7 +4473,8 @@ function netUiState(){
  const txt=id=>$(id)?$(id).textContent:'';
  return {
   qb:on('questionBox','show'), qf:html('qFrame'),
-  pb:on('progBar','show'),     pbh:html('progBar'),
+  pb:on('progBar','show'),
+  pg:JSON.stringify({d:[...(S.s1done[S.team]||[])],q:S.qIdx[1],o:S.qOpen?1:0,t:S.team,s:S.stage}),
   tm:on('timer3d','show'),     tn:txt('timerNum'),
   pen:on('penaltyOv','show'),  pl:txt('penaltyLbl'), pnn:txt('penaltyNum'),
   sbs:on('scorebar','show'),   sbh:html('scorebar'),
@@ -4271,7 +4495,11 @@ function netApplyUi(u){
  const setT=(id,v)=>{const e=$(id);if(e&&e.textContent!==v)e.textContent=v};
  if('qf'  in u)setH('qFrame',u.qf);
  if('qb'  in u)cls('questionBox','show',u.qb);
- if('pbh' in u)setH('progBar',u.pbh);
+ if('pg' in u){try{const g2=JSON.parse(u.pg);
+   S.stage=g2.s;S.team=g2.t;S.qIdx[1]=g2.q;S.qOpen=!!g2.o;
+   if(!S.s1done[g2.t])S.s1done[g2.t]=new Set();
+   S.s1done[g2.t]=new Set(g2.d);
+   progOn=(g2.s===1);renderProg()}catch(e){}}
  if('pb'  in u)cls('progBar','show',u.pb);
  if('tn'  in u)setT('timerNum',u.tn);
  if('tm'  in u)cls('timer3d','show',u.tm);
@@ -4517,8 +4745,17 @@ function stepPushes(dt){ // ขยับบล็อกที่กำลัง�
   else{m.position.z=u.out+(u.home-u.out)*e;
    if(k>=1){u.pushed=false;m.position.z=u.home;
     if(m.material.emissive)m.material.emissiveIntensity=0;pushes.splice(i,1)}}}}
+let _fpsN=0,_fpsT=0,_fpsShow=0,_frame=0,_lastDraw=0;
 function animate(){
  requestAnimationFrame(animate);
+ // 🎞 จำกัดเฟรมตามที่ตั้งไว้ (ช่วยให้มือถือลื่นและไม่ร้อน)
+ const nowMs=(performance&&performance.now)?performance.now():Date.now();
+ const cap=(!CFG.vsync||CFG.fps)?CFG.fps:0;
+ if(cap>0){ if(nowMs-_lastDraw < 1000/cap-0.6) return; _lastDraw=nowMs; }
+ _fpsN++;
+ if(nowMs-_fpsT>500){_fpsShow=Math.round(_fpsN*1000/(nowMs-_fpsT));_fpsN=0;_fpsT=nowMs;
+  const e=$('cfgFpsNow');if(e&&!$('scrSet').classList.contains('hidden'))e.textContent=_fpsShow}
+ _frame++;
  let dt=Math.min(0.05,clock.getDelta());
  const t=perfNow();
  dt*=slowStep(dt);                       // 🐢 หน่วงเวลาให้ช้าลงตอนโดนบล็อกดัน
@@ -4543,7 +4780,9 @@ function animate(){
  if(!CL)S.players.forEach(p=>animChar(p,dt,t));
  stepMood(dt,t);   // 💡 ไฟตามอารมณ์
  if(!CL){rplCapture(t);statTick(dt)}
- // เอฟเฟกต์แสง/บรรยากาศทุกด่าน
+ // เอฟเฟกต์แสง/บรรยากาศทุกด่าน (ลดความถี่ลงถ้ากราฟิกต่ำ)
+ const _fs=QQ().fxSkip;
+ if(!(_fs&&(_frame%(_fs+1))))
  for(const f of fxItems){
   if(f.type==='led'){f.hue=(f.hue+dt*0.06)%1;f.m.material.emissive.setHSL(f.hue,.85,.5);
    f.m.material.emissiveIntensity=.35+Math.sin(t*2.2+f.ph)*.3}
