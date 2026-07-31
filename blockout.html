@@ -503,36 +503,32 @@ input:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.2)}
   background:repeating-linear-gradient(0deg,transparent 0 28px,rgba(140,175,255,.10) 28px 29px)}
 .ptube::after{content:"";position:absolute;top:0;bottom:0;left:6px;width:9px;border-radius:9px;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 55%)}
-/* ── ลูกบาศก์ที่ได้มาแต่ละข้อ ── */
-.pcube{position:absolute;left:50%;width:40px;height:26px;margin-left:-20px;transform-style:preserve-3d;
-  bottom:calc(4px + var(--i) * 28px);
-  transform:rotateX(14deg) rotateY(-20deg);
-  animation:cubeIn .85s cubic-bezier(.2,1.5,.35,1) both}
+/* ── ลูกบาศก์ที่ได้มาแต่ละข้อ (3D ตรงหน้า ไม่เอียง) ── */
+.pcube{position:absolute;left:50%;width:42px;height:26px;margin-left:-21px;
+  bottom:calc(4px + var(--i) * 28px);border-radius:7px;overflow:hidden;
+  background:linear-gradient(180deg,var(--c0) 0%,var(--c1) 34%,var(--c2) 35%,var(--c3) 100%);
+  box-shadow:0 4px 0 var(--c4), 0 6px 10px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.28), 0 0 16px var(--cg);
+  animation:cubeIn .9s cubic-bezier(.2,1.5,.35,1) both}
 @keyframes cubeIn{
-  0%{opacity:0;transform:rotateX(14deg) rotateY(-740deg) translate3d(86px,-120px,120px) scale(1.8)}
-  55%{opacity:1;transform:rotateX(14deg) rotateY(-40deg) translate3d(-6px,10px,30px) scale(1.18)}
-  72%{transform:rotateX(14deg) rotateY(-14deg) translate3d(2px,-6px,10px) scale(.94)}
-  86%{transform:rotateX(14deg) rotateY(-22deg) translate3d(-1px,2px,4px) scale(1.05)}
-  100%{opacity:1;transform:rotateX(14deg) rotateY(-20deg) translate3d(0,0,0) scale(1)}}
-.pcube span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:6px;
-  font-size:12.5px;font-weight:600;color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.55);
-  background:linear-gradient(150deg,var(--c1),var(--c2));
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -6px 10px rgba(0,0,0,.35), 0 0 18px var(--cg)}
-.pcube::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;border-radius:6px 6px 2px 2px;
-  transform:translateZ(9px) translateY(-4.5px) rotateX(72deg);transform-origin:top;
-  background:linear-gradient(180deg,var(--c0),var(--c1))}
-.pcube::after{content:"";position:absolute;top:0;bottom:0;right:0;width:9px;border-radius:2px 6px 6px 2px;
-  transform:translateZ(9px) translateX(4.5px) rotateY(72deg);transform-origin:right;
-  background:linear-gradient(90deg,var(--c3),var(--c4))}
-.pcube.A{--c0:#ffd0a8;--c1:#ff8a4e;--c2:#d8430f;--c3:#b03a10;--c4:#6d2408;--cg:rgba(255,110,40,.55)}
-.pcube.B{--c0:#c9ecff;--c1:#5fb4ff;--c2:#1d6fe8;--c3:#155bbe;--c4:#0b3570;--cg:rgba(60,150,255,.55)}
-.pcube .flash{position:absolute;inset:-22px;border-radius:50%;pointer-events:none;
+  0%{opacity:0;transform:translate3d(70px,-120px,0) rotate(190deg) scale(1.6)}
+  45%{opacity:1;transform:translate3d(0,10px,0) rotate(-14deg) scale(1.16)}
+  64%{transform:translate3d(0,-6px,0) rotate(6deg) scale(.94)}
+  80%{transform:translate3d(0,3px,0) rotate(-2deg) scale(1.05)}
+  100%{opacity:1;transform:none}}
+.pcube span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:600;color:#fff;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.pcube::before{content:"";position:absolute;left:4px;right:4px;top:2px;height:9px;border-radius:6px;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),transparent);pointer-events:none;z-index:1}
+.pcube.A{--c0:#ffd9b3;--c1:#ff8a4e;--c2:#e8541e;--c3:#a8380f;--c4:#6d2408;--cg:rgba(255,110,40,.5)}
+.pcube.B{--c0:#cdeeff;--c1:#5fb4ff;--c2:#1d6fe8;--c3:#134f9f;--c4:#0b3570;--cg:rgba(60,150,255,.5)}
+.pcube .flash{position:absolute;inset:-22px;border-radius:50%;pointer-events:none;z-index:0;
   background:radial-gradient(circle,var(--cg),transparent 66%);
   animation:cubeFlash .8s .12s ease-out both}
 @keyframes cubeFlash{0%{opacity:0;transform:scale(.25)}28%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(2)}}
-.pcube .gleam{position:absolute;inset:0;border-radius:6px;overflow:hidden;pointer-events:none}
-.pcube .gleam::before{content:"";position:absolute;top:-60%;left:-130%;width:55%;height:220%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:rotate(22deg);
+.pcube .gleam{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;border-radius:7px}
+.pcube .gleam::before{content:"";position:absolute;top:-60%;left:-130%;width:50%;height:220%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:rotate(20deg);
   animation:cubeGleam 3.4s var(--d,0s) ease-in-out infinite}
 @keyframes cubeGleam{0%,74%{left:-130%}92%,100%{left:170%}}
 /* ── ตัวเลขนับ ── */
@@ -686,36 +682,33 @@ input:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.2)}
 .mcsec h4{font-size:12.5px;letter-spacing:2px;color:#9fb0e6;margin-bottom:8px;font-weight:600}
 .mcgrid{display:flex;flex-wrap:wrap;gap:6px}
 .mcgrid .btn-sm{font-size:13px;padding:7px 12px}
-.numgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;perspective:600px}
-.numgrid button{position:relative;padding:0;height:38px;font-size:16px;font-weight:600;border:none;cursor:pointer;
-  font-family:'IBMPlexThai';color:#e7ecff;background:none;transform-style:preserve-3d;
-  transform:rotateX(14deg) rotateY(-16deg);transition:.2s cubic-bezier(.2,1.4,.4,1)}
-.numgrid button i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  border-radius:7px;font-style:normal;
-  background:linear-gradient(150deg,#48568f,#212a52);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.2), inset 0 -6px 10px rgba(0,0,0,.45);transition:.3s}
-.numgrid button::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:7px 7px 2px 2px;
-  transform:translateZ(8px) translateY(-4px) rotateX(72deg);transform-origin:top;
-  background:linear-gradient(180deg,#6a7ab6,#3a4675);transition:.3s}
-.numgrid button::after{content:"";position:absolute;top:0;bottom:0;right:0;width:8px;border-radius:2px 7px 7px 2px;
-  transform:translateZ(8px) translateX(4px) rotateY(72deg);transform-origin:right;
-  background:linear-gradient(90deg,#2a3363,#161d3c);transition:.3s}
-.numgrid button:hover:not(:disabled){transform:rotateX(14deg) rotateY(-16deg) translateY(-3px) scale(1.05)}
-.numgrid button:hover:not(:disabled) i{box-shadow:inset 0 2px 0 rgba(255,255,255,.3), 0 0 16px rgba(120,160,255,.5)}
-.numgrid button:active:not(:disabled){transform:rotateX(14deg) rotateY(-16deg) translateY(2px) scale(.97)}
-/* ✅ เลขที่เปิดไปแล้ว = กำแพงแดง */
-.numgrid button:disabled{cursor:not-allowed;color:#ffd9de;
-  transform:rotateX(14deg) rotateY(-16deg) translateZ(-6px) scale(.94);
-  animation:numBreak .75s cubic-bezier(.2,1.5,.4,1)}
-.numgrid button:disabled i{background:linear-gradient(150deg,#e0374a,#8d0f1e);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.32), inset 0 -6px 10px rgba(60,0,6,.55), 0 0 16px rgba(220,40,60,.5)}
-.numgrid button:disabled::before{background:linear-gradient(180deg,#ff8d9c,#c2263a)}
-.numgrid button:disabled::after{background:linear-gradient(90deg,#96122a,#530717)}
+.numgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.numgrid button{position:relative;padding:0;height:40px;font-size:17px;font-weight:600;border:none;cursor:pointer;
+  font-family:'IBMPlexThai';color:#eef2ff;border-radius:9px;overflow:hidden;
+  background:linear-gradient(180deg,#5a6aa8 0%,#46538c 42%,#2c3768 43%,#1b2246 100%);
+  box-shadow:0 5px 0 #131a38, 0 7px 12px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.35);
+  transition:.16s cubic-bezier(.2,1.4,.4,1)}
+.numgrid button i{position:relative;z-index:2;font-style:normal;display:block;line-height:40px;
+  text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.numgrid button::before{content:"";position:absolute;left:4px;right:4px;top:3px;height:12px;border-radius:7px;
+  background:linear-gradient(180deg,rgba(255,255,255,.30),transparent);pointer-events:none}
+.numgrid button:hover:not(:disabled){transform:translateY(-3px);
+  box-shadow:0 8px 0 #131a38, 0 12px 18px rgba(0,0,0,.5), 0 0 18px rgba(120,160,255,.45),
+    inset 0 1px 0 rgba(255,255,255,.45)}
+.numgrid button:active:not(:disabled){transform:translateY(4px);
+  box-shadow:0 1px 0 #131a38, 0 2px 6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25)}
+/* ✅ เลขที่เปิดไปแล้ว = บล็อกแดงยุบลง */
+.numgrid button:disabled{cursor:not-allowed;color:#ffe3e8;transform:translateY(4px);
+  background:linear-gradient(180deg,#f0576a 0%,#d0263c 42%,#96122a 43%,#5f0a1a 100%);
+  box-shadow:0 1px 0 #4a0713, 0 2px 8px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.35), 0 0 16px rgba(220,40,60,.4);
+  animation:numBreak .7s cubic-bezier(.2,1.5,.4,1)}
 @keyframes numBreak{
-  0%{transform:rotateX(14deg) rotateY(-16deg) scale(1);filter:brightness(2.6)}
-  30%{transform:rotateX(14deg) rotateY(-16deg) translate3d(-3px,-8px,26px) scale(1.16) rotate(-5deg)}
-  55%{transform:rotateX(14deg) rotateY(-16deg) translate3d(3px,4px,8px) scale(.9) rotate(3deg)}
-  100%{transform:rotateX(14deg) rotateY(-16deg) translateZ(-6px) scale(.94);filter:brightness(1)}}
+  0%{transform:translateY(-14px) scale(1.18);filter:brightness(2.8)}
+  38%{transform:translateY(6px) scale(.93);filter:brightness(1.5)}
+  62%{transform:translateY(0) scale(1.04)}
+  100%{transform:translateY(4px) scale(1);filter:brightness(1)}}
 #mcQinfo{font-size:13px;background:rgba(0,0,0,.35);border-radius:8px;padding:8px;margin-top:6px;line-height:1.5;color:#cfd8ff}
 #mcQinfo b{color:var(--yellow)}
 
@@ -3580,9 +3573,30 @@ function buildDuel(){
   // หัวเลข (แผ่นใหญ่ เห็นชัดทั้งสองฝั่ง)
   const nums=shuffle([0,1,2,3,4,5,6,7,8,9]);
   for(let i=0;i<cols;i++){
-   const pl=new THREE.Mesh(new THREE.PlaneGeometry(CELL*0.98,CELL*0.98),new THREE.MeshBasicMaterial({map:numWallTex('?'),transparent:true})); // 🤫 ซ่อนเลขไว้ก่อน — กรอบกำแพงบล็อก
-   pl.position.set(x0+i*CELL,rows*CELL+0.6,-0.2);stageGroup.add(pl);
-   numHeads.push({team,colIdx:i,num:nums[i],mesh:pl,revealed:false})}
+   // 🔲 บล็อก 3D ตรงหน้า: ตัวบล็อก + กรอบโลหะ + แผ่นหน้าที่พลิกเปิดเลข
+   const HW=CELL*0.94, HH=CELL*0.9, HD=0.44;
+   const grp=new THREE.Group();grp.position.set(x0+i*CELL,rows*CELL+0.72,-0.18);stageGroup.add(grp);
+   const bodyM=new THREE.MeshStandardMaterial({color:0x16203f,roughness:.5,metalness:.62});
+   const body=box(HW,HH,HD,bodyM,0,0,0);grp.add(body);
+   const frM=new THREE.MeshStandardMaterial({color:0x3d4b78,roughness:.28,metalness:.92});
+   grp.add(box(HW+0.1,0.09,HD+0.1,frM,0, HH/2,0,false));
+   grp.add(box(HW+0.1,0.09,HD+0.1,frM,0,-HH/2,0,false));
+   grp.add(box(0.09,HH+0.1,HD+0.1,frM,-HW/2,0,0,false));
+   grp.add(box(0.09,HH+0.1,HD+0.1,frM, HW/2,0,0,false));
+   const edge=box(HW-0.06,0.045,0.045,new THREE.MeshStandardMaterial(
+     {color:team==='A'?0xff8a4e:0x5fb4ff,emissive:team==='A'?0xcc3300:0x1e7fd0,emissiveIntensity:1.3}),
+     0,HH/2-0.07,HD/2+0.02,false);
+   grp.add(edge);fxItems.push({type:'pulse',m:edge,ph:i*0.6});
+   // แผ่นหน้า (เครื่องหมาย ?) — จะพลิกเปิดตอนเฉลย
+   const face=new THREE.Group();face.position.z=HD/2+0.012;grp.add(face);
+   const pl=new THREE.Mesh(new THREE.PlaneGeometry(HW-0.12,HH-0.12),
+     new THREE.MeshBasicMaterial({map:numWallTex('?'),transparent:true}));
+   face.add(pl);
+   // เลขจริงซ่อนอยู่ด้านหลังแผ่นหน้า
+   const numPl=new THREE.Mesh(new THREE.PlaneGeometry(HW-0.12,HH-0.12),
+     new THREE.MeshBasicMaterial({map:numWallTex(nums[i],true),transparent:true}));
+   numPl.position.z=HD/2+0.008;numPl.visible=false;grp.add(numPl);
+   numHeads.push({team,colIdx:i,num:nums[i],mesh:pl,grp,face,numPl,body,edge,revealed:false,HH,HD})}
   // ป้ายบอกฝั่งทีมเหนือกำแพง
   const teamSign=new THREE.Mesh(new THREE.PlaneGeometry(4.4,1.15),
    new THREE.MeshBasicMaterial({map:textTex(team==='A'?'ทีมแดง':'ทีมน้ำเงิน',team==='A'?'RED':'BLUE',640,256),transparent:true}));
@@ -3654,40 +3668,64 @@ function tintDuelColumn(h){ // 🟥 กำแพงคอลัมน์ที�
   (function gl(){const k=perfNow()-t0;
    rl.intensity=Math.max(0,4.2*Math.exp(-k*1.5));
    if(k<2.4)requestAnimationFrame(gl);else stageGroup.remove(rl)})()}}
-function revealNumHead(h){ // ⚡ เฉลยเลขแบบเฟี้ยว: พลิก 3D สองรอบ + คลื่นช็อกเวฟ + เศษบล็อกทองกระเด็น
+function revealNumHead(h){ // 🎬 เปิดเลข: แผ่นหน้าเด้งขึ้น-พลิกหาย แล้วเลขทองเด้งออกมาพร้อมประกาย
  if(h.revealed)return;h.revealed=true;
- setTimeout(()=>tintDuelColumn(h),620);
- const m=h.mesh,t0=perfNow(),wp=m.position.clone();
- const flash=new THREE.PointLight(0xffd23f,0,9);
- flash.position.set(wp.x,wp.y,wp.z+1.3);stageGroup.add(flash);
- // วงแหวนช็อกเวฟทอง
- const ring=new THREE.Mesh(new THREE.RingGeometry(0.3,0.4,42),
+ setTimeout(()=>tintDuelColumn(h),700);
+ const G=h.grp||h.mesh, face=h.face||h.mesh, num=h.numPl;
+ const wp=new THREE.Vector3();G.getWorldPosition(wp);
+ const t0=perfNow();
+ const flash=new THREE.PointLight(0xffd23f,0,10);
+ flash.position.set(wp.x,wp.y,wp.z+1.4);stageGroup.add(flash);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(0.26,0.36,44),
   new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.95,side:THREE.DoubleSide,
    blending:THREE.AdditiveBlending,depthWrite:false}));
- ring.position.set(wp.x,wp.y,wp.z+0.14);stageGroup.add(ring);
- // เศษบล็อกทองระเบิดกระเด็น
+ ring.position.set(wp.x,wp.y,wp.z+0.45);stageGroup.add(ring);
  const bits=[];
- for(let i=0;i<12;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.1,0.1),
+ for(let i=0;i<14;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.09,0.09),
   new THREE.MeshBasicMaterial({color:i%2?0xffd23f:0xff8a3c,transparent:true}));
-  b.position.copy(wp);const a=Math.random()*Math.PI*2;
-  b.userData={vx:Math.cos(a)*(1.6+Math.random()*1.8),vy:1.8+Math.random()*2.4,
-   vz:0.6+Math.random()*1.1,rs:2+Math.random()*6};
+  b.position.copy(wp);const a2=Math.random()*Math.PI*2;
+  b.userData={vx:Math.cos(a2)*(1.5+Math.random()*1.7),vy:1.9+Math.random()*2.3,
+   vz:0.7+Math.random()*1.2,rs:2+Math.random()*6};
   stageGroup.add(b);bits.push(b)}
- let swapped=false,lastT=t0;
+ if(num)num.visible=false;
+ let lastT=t0,shown=false;
  (function fxr(){const now=perfNow(),dt2=Math.min(0.05,now-lastT);lastT=now;
-  const k=Math.min(1,(now-t0)/0.9);const e=1-Math.pow(1-k,3);
-  m.rotation.y=e*Math.PI*4;                       // พลิก 2 รอบเต็ม
-  const s=1+Math.sin(e*Math.PI)*0.8;m.scale.set(s,s,1);
-  flash.intensity=Math.sin(Math.min(1,k*1.35)*Math.PI)*4.4;
-  ring.scale.setScalar(1+e*6.5);ring.material.opacity=.95*(1-e);
+  const k=Math.min(1,(now-t0)/1.0);
+  const e=1-Math.pow(1-k,3);
+  // ระยะ 1 (0-45%): แผ่นหน้ายกขึ้นแล้วพลิกหายไปด้านบน
+  const k1=Math.min(1,k/0.45), e1=1-Math.pow(1-k1,2.4);
+  if(face&&face.position){
+   face.position.y=e1*(h.HH?h.HH*1.15:1.1);
+   face.rotation.x=-e1*Math.PI*0.95;
+   if(face.children&&face.children[0]&&face.children[0].material)
+    face.children[0].material.opacity=Math.max(0,1-k1*1.15);
+   face.visible=k1<1}
+  // ระยะ 2 (40-100%): เลขเด้งออกมา
+  if(k>=0.4&&num){
+   if(!shown){shown=true;num.visible=true}
+   const k2=Math.min(1,(k-0.4)/0.6);
+   const bump=k2<0.55?(k2/0.55):(1+Math.sin((k2-0.55)/0.45*Math.PI)*0.16);
+   const sc=0.25+bump*0.75;
+   num.scale.set(sc,sc,1);
+   num.rotation.z=(1-k2)*0.55;
+   num.position.z=(h.HD?h.HD/2:0.25)+0.008+(1-k2)*0.5}
+  if(h.body&&h.body.material){
+   h.body.material.emissive=h.body.material.emissive||new THREE.Color(0);
+   const g2=Math.sin(Math.min(1,k*1.4)*Math.PI);
+   h.body.material.emissive.setRGB(g2*0.9,g2*0.68,g2*0.12);
+   h.body.material.emissiveIntensity=1}
+  flash.intensity=Math.sin(Math.min(1,k*1.3)*Math.PI)*4.6;
+  ring.scale.setScalar(1+e*7);ring.material.opacity=.95*(1-e);
   bits.forEach(b=>{const u=b.userData;u.vy-=9.5*dt2;
    b.position.x+=u.vx*dt2;b.position.y+=u.vy*dt2;b.position.z+=u.vz*dt2;
    b.rotation.x+=u.rs*dt2;b.rotation.z+=u.rs*dt2;
    b.material.opacity=Math.max(0,1-k*1.1)});
-  if(k>=0.45&&!swapped){swapped=true;m.material.map=numWallTex(h.num,true);m.material.needsUpdate=true}
   if(k<1)requestAnimationFrame(fxr);
   else{stageGroup.remove(flash);stageGroup.remove(ring);bits.forEach(b=>stageGroup.remove(b));
-   m.scale.set(1,1,1);m.rotation.y=0}})();
+   if(num){num.scale.set(1,1,1);num.rotation.z=0;num.position.z=(h.HD?h.HD/2:0.25)+0.008}
+   if(h.body&&h.body.material&&h.body.material.emissive){
+    h.body.material.emissive.setHex(0x000000);h.body.material.emissiveIntensity=0}}})();
+ try{SB.right()}catch(e){}
  toast(`เฉลยตำแหน่ง! คอลัมน์นี้คือหมายเลข ${h.num} 🎯`,'#e8a51e',1800)}
 function duelPush(targetTeam,n){
  if(S.stage!==3)return toast('ต้องอยู่ด่าน 3','#d81e56');
@@ -4288,7 +4326,11 @@ function mcLift(){ // 🛗 MC เรียกลิฟต์ลงไปรั�
  liftGoDown();toast('เรียกลิฟต์ลงไปรับแล้ว 🛗⬇','#39c2ff')}
 function mcRetract(){
  flatCells().forEach(m=>{if(m.userData.pushed)pushes.push({m,t:0,dur:.55,phase:'back'})});
- if(S.stage===3){numHeads.forEach(h=>{h.revealed=false;h.mesh.material.map=numWallTex('?');h.mesh.material.needsUpdate=true});
+ if(S.stage===3){numHeads.forEach(h=>{h.revealed=false;
+   if(h.face){h.face.visible=true;h.face.position.y=0;h.face.rotation.x=0;
+    if(h.face.children[0]&&h.face.children[0].material)h.face.children[0].material.opacity=1}
+   if(h.numPl)h.numPl.visible=false;
+   h.mesh.material.map=numWallTex('?');h.mesh.material.needsUpdate=true});
   S.numsUsed={A:new Set(),B:new Set()};renderNumGrids()}
  toast('ดันบล็อกกลับ ⬅','#1d6fe8')}
 function mcRevive(){
@@ -4608,6 +4650,14 @@ function netSampleAt(name,rt){ // อ่านพิกัดของผู้�
    return netLerpP(B[i-1].p,B[i].p,al)}}
  while(B.length>3&&rt-B[0].t>1.2)B.shift();
  return B[B.length-1].p}
+function allWallCells(){       // บล็อกทั้งหมดที่ดันได้ เรียงลำดับเดียวกันทุกเครื่อง
+ const out=[];
+ const add=W=>{for(const col of (W||[])){if(!col)continue;for(const m of col)out.push(m)}};
+ add(blockCells);add(wallA);add(wallB);
+ return out}
+function wallSig(){            // ลายเซ็นขนาดกำแพง ใช้เช็คว่าสองเครื่องตรงกัน
+ const n=a=>[(a||[]).length,(((a||[])[0])||[]).length];
+ return [...n(blockCells),...n(wallA),...n(wallB)]}
 function netSnapshot(){
  const c=S.players.map(p=>{const ch=p.char;if(!ch)return null;const g=ch.grp;
   return [r3(g.position.x),r3(g.position.y),r3(g.position.z),r3(g.rotation.y),r3(g.rotation.x),r3(g.rotation.z),r3(g.scale.y),
@@ -4616,16 +4666,18 @@ function netSnapshot(){
    r3(ch.head.rotation.x),r3(ch.head.rotation.y),r3(ch.head.rotation.z),
    p.fallen?1:0,p.down?1:0,p.sitting?1:0,p.riding?1:0,p.tpv|0]});
  // ส่งเฉพาะบล็อกที่ไม่ได้อยู่ที่เดิม (เบามาก + ไม่พังถ้ามีช่องว่างในตาราง)
- const b=[];let bn=0;
- for(const col of blockCells){if(!col)continue;
-  for(const m of col){
-   if(m&&m.userData&&m.userData.home!==undefined&&Math.abs(m.position.z-m.userData.home)>0.004)
-    b.push(bn,r3(m.position.z));
-   bn++}}
- const bw=[blockCells.length,(blockCells[0]&&blockCells[0].length)||0];
+ const flatW=allWallCells(), b=[];
+ for(let i=0;i<flatW.length;i++){const m=flatW[i];
+  if(m&&m.userData&&m.userData.home!==undefined&&Math.abs(m.position.z-m.userData.home)>0.004)
+   b.push(i,r3(m.position.z))}
+ const bw=wallSig();
+ const nh=numHeads.length?numHeads.map(h=>h.revealed?1:0).join(''):'';
  const ui=netUiDiff();
  NET.snapN=(NET.snapN||0)+1;
- return {t:'s',sq:NET.sceneSeq,n:NET.snapN,ts:perfNow(),c,b,bw,gi:S.gateIdx|0,u:ui||undefined,
+ return {t:'s',sq:NET.sceneSeq,n:NET.snapN,ts:perfNow(),c,b,bw,gi:S.gateIdx|0,nh,
+  dz:{lo:lobDoor?(lobDoor.open?1:0):0,ar:doorObj?(doorObj.open?1:0):0,
+      hu:(HUB&&HUB.entry)?(HUB.entry.open?1:0):0,br:(HUB&&HUB.bridge)?(HUB.bridge.open?1:0):1},
+  u:ui||undefined,
   bx:(HUB&&HUB.bridge)?HUB.bridge.segs.map(q=>r3(q.position.x)):null,
   dp:{lo:lobDoor?r3(lobDoor.pL.position.x):null,ar:doorObj?r3(doorObj.pL.position.x):null,
       hu:(HUB&&HUB.entry)?r3(HUB.entry.L.position.z):null},
@@ -4768,22 +4820,34 @@ function netApplySnap(dt){
   p.fallen=!!bb[18];p.down=!!bb[19];
  });
  // 🧱 กำแพงบล็อก: ถ้าตารางไม่ตรงกับ MC แปลว่าฉากคนละชุด → ขอฉากใหม่
- if(B.bw&&blockCells.length){
-  const myC=blockCells.length, myR=(blockCells[0]&&blockCells[0].length)||0;
-  if(B.bw[0]!==myC||B.bw[1]!==myR){
+ if(B.bw){
+  const mine2=wallSig();
+  const same=(B.bw.length===mine2.length)&&B.bw.every((v,i)=>v===mine2[i]);
+  if(!same){
    if(perfNow()-(NET.lastResync||0)>2){NET.lastResync=perfNow();netSend({t:'resync'})}
   }else{
-   const flat=[];for(const col of blockCells){if(!col)continue;for(const m of col)flat.push(m)}
+   const flat=allWallCells();
    for(const m of flat)if(m&&m.userData&&m.userData.home!==undefined)m.position.z=m.userData.home;
    if(B.b)for(let i=0;i+1<B.b.length;i+=2){const m=flat[B.b[i]];if(m)m.position.z=B.b[i+1]}
   }}
+ // 🔢 ด่าน 3: เฉลยเลขตาม MC
+ if(B.nh&&numHeads.length===B.nh.length){
+  for(let i=0;i<numHeads.length;i++)
+   if(B.nh[i]==='1'&&!numHeads[i].revealed)revealNumHead(numHeads[i])}
+ // 🚪 สถานะประตู / สะพาน
+ if(B.dz){
+  if(lobDoor)lobDoor.open=!!B.dz.lo;
+  if(doorObj)doorObj.open=!!B.dz.ar;
+  if(HUB&&HUB.entry)HUB.entry.open=!!B.dz.hu;
+  if(HUB&&HUB.bridge){const wantOpen=!!B.dz.br;
+   if(HUB.bridge.open!==wantOpen){HUB.bridge.open=wantOpen;setBridgeBlock(!wantOpen)}}}
  if(B.bx&&HUB&&HUB.bridge)HUB.bridge.segs.forEach((q,i)=>{if(B.bx[i]!==undefined)q.position.x=B.bx[i]});
  const dp=B.dp||{};
  if(dp.lo!==null&&dp.lo!==undefined&&lobDoor){lobDoor.pL.position.x=dp.lo;lobDoor.pR.position.x=-dp.lo}
  if(dp.ar!==null&&dp.ar!==undefined&&doorObj){doorObj.pL.position.x=dp.ar;doorObj.pR.position.x=-dp.ar}
  if(dp.hu!==null&&dp.hu!==undefined&&HUB&&HUB.entry){
   const d0=HUB.entry.z0-dp.hu;HUB.entry.L.position.z=dp.hu;HUB.entry.R.position.z=HUB.entry.z1+d0;
-  HUB.entry.open=Math.abs(dp.hu-HUB.entry.z0)>0.3}
+  if(!B.dz)HUB.entry.open=Math.abs(dp.hu-HUB.entry.z0)>0.3}
  // 🧱 ด่าน 4: ถ้า MC เปิดกำแพงไปแล้ว ให้เครื่องนี้เปิดตามให้ทัน
  if(B.gi!==undefined&&gates.length){
   for(let i=S.gateIdx|0;i<B.gi&&i<gates.length;i++)openGateAt(i);
